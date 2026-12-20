@@ -6,6 +6,7 @@ import {
   IterableDiffers,
   NgModule,
   Component,
+  InjectionToken,
   Optional,
   Provider,
   SkipSelf,
@@ -17,7 +18,7 @@ import {
   RowContext,
   StickyPositioningListener,
 } from '@angular/cdk/table';
-import { _DisposeViewRepeaterStrategy, _VIEW_REPEATER_STRATEGY, _ViewRepeater } from '@angular/cdk/collections';
+import { _DisposeViewRepeaterStrategy, _ViewRepeater } from '@angular/cdk/collections';
 
 import { NbBidiModule } from '../bidi/bidi.module';
 import { NbDirectionality } from '../bidi/bidi-service';
@@ -55,7 +56,11 @@ export const NB_TABLE_TEMPLATE = `
   <ng-container nbFooterRowOutlet></ng-container>
 `;
 
-export const NB_VIEW_REPEATER_STRATEGY = _VIEW_REPEATER_STRATEGY;
+// CDK >= 22 removed the `_VIEW_REPEATER_STRATEGY` export from `@angular/cdk/collections`.
+// Nebular used to re-export that token; define our own instead.
+export const NB_VIEW_REPEATER_STRATEGY = new InjectionToken<_ViewRepeater<unknown, unknown, unknown>>(
+  'NB_VIEW_REPEATER_STRATEGY',
+);
 
 export const NB_TABLE_PROVIDERS: Provider[] = [
   { provide: NB_VIEW_REPEATER_STRATEGY, useClass: _DisposeViewRepeaterStrategy },
@@ -77,7 +82,7 @@ export class NbTable<T> extends CdkTable<T> {
     dir: NbDirectionality,
     @Inject(NB_DOCUMENT) document: any,
     platform: NbPlatform,
-    @Inject(_VIEW_REPEATER_STRATEGY)
+    @Inject(NB_VIEW_REPEATER_STRATEGY)
     protected readonly _viewRepeater: _ViewRepeater<T, RenderRow<T>, RowContext<T>>,
     _viewportRuler: NbViewportRulerAdapter,
     @Optional() @SkipSelf() @Inject(NB_STICKY_POSITIONING_LISTENER)
