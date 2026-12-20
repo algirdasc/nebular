@@ -51,7 +51,7 @@
     "gen:playground": "ng g .:playground",
     "gen:playground-module": "ng g .:playground-module",
     "gen:playground-components": "ng g .:playground-components",
-    "prepare": "husky"
+    "prepare": "true"
   },
   "keywords": [
     "angular",
